@@ -1,0 +1,18 @@
+[project]
+name = "multi-agent-bl-allocation"
+version = "0.1.0"
+description = "Multi-agent investment view generation with Black-Litterman allocation."
+requires-python = ">=3.11"
+dependencies = [
+  "numpy",
+  "openai",
+  "pydantic>=2",
+  "python-dotenv",
+  "pyyaml",
+  "scipy",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+

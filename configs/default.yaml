@@ -1,0 +1,77 @@
+llm:
+  base_url_env: OPENAI_BASE_URL
+  api_key_env: OPENAI_API_KEY
+  model_env: OPENAI_MODEL
+  default_base_url: https://api.deepseek.com
+  default_model: deepseek-v4-flash
+  json_repair_attempts: 2
+
+review:
+  max_iterations: 3
+  warning_confidence_haircut: 0.15
+  minimum_confidence: 0.05
+
+black_litterman:
+  tau: 0.05
+  risk_aversion: 2.5
+  default_horizon_months: 12
+
+optimization:
+  objective: mean_variance
+  risk_aversion: 3.0
+  turnover_limit: 0.4
+  long_only: true
+  weight_sum: 1.0
+
+assets:
+  - id: equities
+    name: 股票
+    max_weight: 0.35
+    market_weight: 0.35
+  - id: bonds
+    name: 债券
+    max_weight: 0.50
+    market_weight: 0.30
+  - id: commodities
+    name: 商品
+    max_weight: 0.25
+    market_weight: 0.10
+  - id: gold
+    name: 黄金
+    max_weight: 0.25
+    market_weight: 0.08
+  - id: reits
+    name: REITs
+    max_weight: 0.25
+    market_weight: 0.07
+  - id: usd
+    name: 美元
+    max_weight: 0.30
+    market_weight: 0.07
+  - id: bitcoin
+    name: 比特币
+    max_weight: 0.10
+    market_weight: 0.03
+
+market_context:
+  as_of: 2026-06-17
+  note: 暂不接入真实市场数据；请基于给定资产类别形成可解释、可量化、可校准的中期观点。
+
+covariance:
+  equities:    [0.0400, -0.0030, 0.0120, 0.0040, 0.0200, -0.0060, 0.0300]
+  bonds:       [-0.0030, 0.0100, -0.0020, 0.0030, -0.0010, 0.0020, -0.0040]
+  commodities: [0.0120, -0.0020, 0.0625, 0.0200, 0.0100, -0.0080, 0.0250]
+  gold:        [0.0040, 0.0030, 0.0200, 0.0225, 0.0020, -0.0100, 0.0120]
+  reits:       [0.0200, -0.0010, 0.0100, 0.0020, 0.0324, -0.0040, 0.0200]
+  usd:         [-0.0060, 0.0020, -0.0080, -0.0100, -0.0040, 0.0064, -0.0180]
+  bitcoin:     [0.0300, -0.0040, 0.0250, 0.0120, 0.0200, -0.0180, 0.2500]
+
+current_weights:
+  equities: 0.35
+  bonds: 0.30
+  commodities: 0.10
+  gold: 0.08
+  reits: 0.07
+  usd: 0.07
+  bitcoin: 0.03
+
